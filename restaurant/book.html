@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Reserve a table | Ostrel</title>
+<meta name="claude:search" content="Concept website for a fictional charcoal seafood restaurant called Ostrel, with a menu, contact page, working table reservation demo and a staff view of the day's bookings. Deep sea blue, white and lemon yellow with large food photos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Choose your guests, day and time. Your table is held for ten minutes while you finish.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="note"><span>Concept by Jaider Mejia. Ostrel is a fictional restaurant.</span><a href="staff.html">See the staff view</a></div>
+<header><a class="logo" href="index.html">Ostrel</a><nav aria-label="Main"><a href="menu.html">Menu</a><a href="contact.html">Contact</a></nav><a class="btn" href="book.html">Reserve a table</a></header>
+<main>
+<section><div class="book"><div class="panel">
+<h1 id="title" tabindex="-1">Reserve a table</h1>
+<div class="panel" id="pick"><fieldset><legend>How many guests?</legend><div class="opts" id="party"></div></fieldset>
+<fieldset><legend>Which day?</legend><div class="opts days" id="days"></div></fieldset>
+<fieldset><legend>Lunch</legend><div class="opts" id="lunch"></div></fieldset>
+<fieldset><legend>Dinner</legend><div class="opts" id="dinner"></div></fieldset>
+<p class="err" id="e1" role="alert"></p><div class="acts"><button class="btn" type="button" id="next">Hold this table</button></div>
+<p>For 7 or more, <a href="contact.html">send us a message</a>.</p></div>
+<form class="panel" id="details" hidden><p class="clock" id="clock"></p>
+<div><label class="f" for="name">Name</label><input class="t" id="name" autocomplete="name" maxlength="60" required></div>
+<div><label class="f" for="email">Email</label><input class="t" id="email" type="email" autocomplete="email" required></div>
+<div><label class="f" for="notes">Allergies or requests (optional)</label><textarea id="notes" maxlength="240"></textarea></div>
+<div class="acts"><button class="btn">Confirm reservation</button><button class="btn line" type="button" id="back">Change time</button></div></form>
+<div class="panel" id="done" hidden><p class="lead">Your confirmation code is</p><p class="code" id="code"></p><p>This is a demo, so no email was sent. On a live site, you would get this by email with a link to cancel.</p>
+<div class="acts"><a class="btn" href="staff.html">See it in the staff view</a><button class="btn line" type="button" id="again">Make another</button></div></div>
+</div><aside aria-live="polite"><h2>Your table</h2><dl class="rows"><div><dt>Guests</dt><dd id="s-party"></dd></div><div><dt>Day</dt><dd id="s-day"></dd></div><div><dt>Time</dt><dd id="s-time"></dd></div></dl><p>You can cancel online at any time. The table goes back on sale right away.</p></aside></div></section>
+<section class="pale" id="yours" hidden><h2>Your reservations</h2><div class="mine" id="mine"></div></section></main>
+<footer><p>Ostrel is a fictional brand. Dishes, prices, hours and guests are samples. Design and concept by Jaider Mejia. Photos: Adobe Stock.</p><div><a href="menu.html">Menu</a><a href="contact.html">Contact</a><a href="book.html">Reserve a table</a></div></footer>
+<script src="store.js"></script><script>{
+const $=i=>document.getElementById(i),O=Ostrel;let party=2,date=O.days()[0],time='',held=null,tick;
+O.releaseHolds();
+const [hp,hd]=location.hash.slice(1).split('/');
+if(+hp>=1&&+hp<=O.MAX)party=+hp;if(O.days().includes(hd))date=hd;
+const radio=(name,i,value,text,on,off)=>el('label',{},el('input',{type:'radio',name,id:name+i,value,checked:on,disabled:!!off}),el('span',{textContent:text}));
+for(let n=1;n<=O.MAX;n++)$('party').append(radio('party',n,n,n,n===party));
+O.days().forEach((d,i)=>$('days').append(radio('day',i,d,O.day(d,{weekday:'short',month:'short',day:'numeric'}).replace(/ (\d+)$/,'\u00a0$1'),d===date)));
+function times(){
+ if(time&&!O.freeTable(date,time,party))time='';
+ for(const [id,set] of [['lunch',O.LUNCH],['dinner',O.DINNER]])$(id).replaceChildren(...set.map((t,i)=>radio('time',id+i,t,O.time(t),t===time,!O.freeTable(date,t,party))));
+ const none=![...O.LUNCH,...O.DINNER].some(t=>O.freeTable(date,t,party));
+ $('e1').textContent=none?'This day is full for '+party+' guests. Please try another day.':'';sum()}
+function sum(){$('s-party').textContent=party;$('s-day').textContent=O.day(date);$('s-time').textContent=time?O.time(time):'Not chosen yet'}
+$('pick').addEventListener('change',e=>{const {name,value}=e.target;
+ if(name==='party'){party=+value;times()}if(name==='day'){date=value;times()}if(name==='time'){time=value;$('e1').textContent='';sum()}});
+function show(id,title){for(const x of ['pick','details','done'])$(x).hidden=x!==id;$('title').textContent=title;$('title').focus({preventScroll:true});$('title').scrollIntoView({block:'center'})}
+function restart(msg){clearInterval(tick);if(held)O.remove(held.id);held=null;times();show('pick','Reserve a table');if(msg)$('e1').textContent=msg}
+$('next').addEventListener('click',()=>{
+ if(!time){$('e1').textContent='Please choose a time first.';return}
+ held=O.hold(date,time,party);if(!held){times();$('e1').textContent='That time was just taken. Please choose another.';return}
+ show('details','Your details');const run=()=>{const s=Math.ceil((held.until-Date.now())/1000);
+ if(s<=0)return restart('Your ten minutes ran out, so the table was released. Please choose a time again.');
+ $('clock').textContent='We are holding your table for '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};run();tick=setInterval(run,1000)});
+$('back').addEventListener('click',()=>restart());
+$('details').addEventListener('submit',e=>{e.preventDefault();const name=$('name').value.trim();if(!name){$('name').value='';$('name').reportValidity();return}
+ const b=O.confirm(held.id,{name,notes:$('notes').value.trim()});if(!b)return restart('The hold ran out. Please choose a time again.');
+ clearInterval(tick);held=null;$('code').textContent=b.code;show('done','See you soon, '+name);list()});
+$('again').addEventListener('click',()=>{time='';$('details').reset();restart()});
+function list(){const m=O.mine();$('yours').hidden=!m.length;$('mine').replaceChildren(...m.map(b=>{
+ const x=el('button',{type:'button',className:'btn line',textContent:'Cancel'});let sure=false;
+ x.addEventListener('click',()=>{if(!sure){sure=true;x.textContent='Yes, cancel it';return}
+  O.remove(b.id);list();if($('code').textContent===b.code&&!$('done').hidden){$('code').textContent='';time='';$('details').reset();restart('Your reservation was cancelled and the table is free again.')}else if(!$('pick').hidden)times()});
+ return el('div',{},el('div',{},el('h3',{textContent:O.day(b.date)+', '+O.time(b.time)}),el('p',{textContent:(b.party===1?'1 guest':b.party+' guests')+', '+b.code})),x)}))}
+addEventListener('pagehide',()=>{if(held)O.remove(held.id)});
+addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+times();list();
+}</script></body></html>

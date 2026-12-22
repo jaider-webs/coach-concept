@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Staff view | Ostrel</title>
+<meta name="claude:search" content="Concept website for a fictional charcoal seafood restaurant called Ostrel, with a menu, contact page, working table reservation demo and a staff view of the day's bookings. Deep sea blue, white and lemon yellow with large food photos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="What the restaurant team sees: the bookings for each day, by time and table.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="note"><span>Concept by Jaider Mejia. Ostrel is a fictional restaurant.</span><a href="staff.html">See the staff view</a></div>
+<header><a class="logo" href="index.html">Ostrel</a><nav aria-label="Main"><a href="menu.html">Menu</a><a href="contact.html">Contact</a></nav><a class="btn" href="book.html">Reserve a table</a></header>
+<main>
+<section><div class="head"><div class="stack"><h1>Bookings for the day</h1><p class="lead">This is what the restaurant team would see. Reservations made on this demo site appear here in yellow.</p></div><div style="width:min(100%,300px)"><label class="f" for="day">Day</label><select id="day"></select></div></div>
+<div class="figs" aria-live="polite"><div><b id="n-b"></b>bookings</div><div><b id="n-g"></b>guests</div><div><b id="n-a"></b>arrived</div></div>
+<div class="mine" id="jump" style="margin:0 0 20px" hidden></div><div class="agenda" id="agenda"></div><p class="small" style="margin-top:22px">A live version would sit behind a staff password. Most guests here are samples.</p></section></main>
+<footer><p>Ostrel is a fictional brand. Dishes, prices, hours and guests are samples. Design and concept by Jaider Mejia. Photos: Adobe Stock.</p><div><a href="menu.html">Menu</a><a href="contact.html">Contact</a><a href="book.html">Reserve a table</a></div></footer>
+<script src="store.js"></script><script>{
+const $=i=>document.getElementById(i),O=Ostrel,m=O.mine(),arrived=new Set();
+const all=[...new Set([...O.days(),...m.map(b=>b.date)])].sort(),start=m.length?m.reduce((a,b)=>+a.id.slice(1)>+b.id.slice(1)?a:b).date:O.days()[0];
+for(const d of all)$('day').append(el('option',{value:d,textContent:O.day(d),selected:d===start}));
+function draw(){const list=O.onDay($('day').value).filter(b=>b.status!=='hold').sort((a,b)=>a.time.localeCompare(b.time)||a.table.localeCompare(b.table,'en',{numeric:true}));
+ const here=b=>b.sample?arrived.has($('day').value+b.id):b.status==='arrived';
+ $('n-b').textContent=list.length;$('n-g').textContent=list.reduce((n,b)=>n+b.party,0);$('n-a').textContent=list.filter(here).length;
+ const own=list.filter(b=>!b.sample);$('jump').hidden=!own.length;
+ $('jump').replaceChildren(...own.map(b=>el('a',{className:'clock',href:'#a-'+b.id,textContent:'New from the website: '+b.name+', '+O.time(b.time)+', table '+b.table.slice(1)})));
+ $('agenda').replaceChildren(...list.map(b=>{const x=el('button',{type:'button',id:'a-'+b.id,className:here(b)?'btn':'btn line',textContent:here(b)?'Arrived':'Mark arrived'});
+ x.setAttribute('aria-pressed',here(b));x.setAttribute('aria-label',(here(b)?'Arrived: ':'Mark arrived: ')+b.name);
+ x.addEventListener('click',()=>{const k=$('day').value+b.id;if(b.sample)arrived.has(k)?arrived.delete(k):arrived.add(k);else O.update(b.id,{status:here(b)?'booked':'arrived'});draw();$('a-'+b.id).focus()});
+ return el('div',{className:b.sample?'':'new'},el('b',{textContent:O.time(b.time)}),el('div',{},el('b',{textContent:b.name}),b.notes?el('p',{className:'small',textContent:b.notes}):null),el('span',{textContent:b.party===1?'1 guest':b.party+' guests'}),el('span',{textContent:'Table '+b.table.slice(1)}),x)}))}
+$('day').addEventListener('change',draw);draw();
+}</script></body></html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Ostrel, seafood over charcoal</title>
+<meta name="claude:search" content="Concept website for a fictional charcoal seafood restaurant called Ostrel, with a menu, contact page, working table reservation demo and a staff view of the day's bookings. Deep sea blue, white and lemon yellow with large food photos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fish and seafood grilled over charcoal. See the menu and reserve a table online.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="note"><span>Concept by Jaider Mejia. Ostrel is a fictional restaurant.</span><a href="staff.html">See the staff view</a></div>
+<header><a class="logo" href="index.html">Ostrel</a><nav aria-label="Main"><a href="menu.html">Menu</a><a href="contact.html">Contact</a></nav><a class="btn" href="book.html">Reserve a table</a></header>
+<main>
+<section class="hero"><img src="img/grill.webp" width="2000" height="1334" alt="Cook turning squid on a charcoal grill, with sparks rising">
+<div><h1>Fish cooked over live fire</h1><p class="lead">We buy in the morning and cook over charcoal until it runs out.</p></div>
+<form class="quick" id="quick"><div><label class="f" for="q-party">Guests</label><select id="q-party"></select></div><div><label class="f" for="q-date">Day</label><select id="q-date"></select></div><button class="btn">See free times</button></form></section>
+<section><div class="head"><h2>What people order first</h2><a class="more" href="menu.html">See the full menu</a></div>
+<div class="dishes"><figure><img src="img/bream.webp" width="1300" height="838" alt="Whole grilled sea bream with green salad and lemon"><figcaption><span>Whole sea bream, green salad</span><span>$26</span></figcaption></figure>
+<figure><img src="img/prawns.webp" width="1300" height="866" alt="Grilled prawns with garlic and thyme"><figcaption><span>Garlic prawns</span><span>$18</span></figcaption></figure>
+<figure><img src="img/octopus.webp" width="1300" height="860" alt="Grilled octopus with small potatoes"><figcaption><span>Octopus, small potatoes</span><span>$22</span></figcaption></figure></div></section>
+<section class="pale"><div class="two"><img class="pic" src="img/room.webp" width="1300" height="865" alt="Bright dining room with wooden tables and woven lamps"><div class="stack"><h2>Ten tables, no phone calls</h2><p class="lead">Choose a time online and get your confirmation right away. Your table will be ready when you arrive.</p><dl class="rows"><div><dt>Lunch</dt><dd>Tuesday to Sunday, 12:30 to 4 pm</dd></div><div><dt>Dinner</dt><dd>Tuesday to Sunday, 7 to 11:30 pm</dd></div><div><dt>Monday</dt><dd>Closed</dd></div></dl><a class="btn" href="book.html">Reserve a table</a></div></div></section></main>
+<footer><p>Ostrel is a fictional brand. Dishes, prices, hours and guests are samples. Design and concept by Jaider Mejia. Photos: Adobe Stock.</p><div><a href="menu.html">Menu</a><a href="contact.html">Contact</a><a href="book.html">Reserve a table</a></div></footer>
+<script src="store.js"></script><script>{
+const p=document.getElementById('q-party'),d=document.getElementById('q-date');
+for(let n=1;n<=Ostrel.MAX;n++)p.append(el('option',{value:n,textContent:n===1?'1 guest':n+' guests',selected:n===2}));
+for(const x of Ostrel.days())d.append(el('option',{value:x,textContent:Ostrel.day(x)}));
+document.getElementById('quick').addEventListener('submit',e=>{e.preventDefault();location.href='book.html#'+p.value+'/'+d.value});
+}</script></body></html>

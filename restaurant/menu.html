@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Menu | Ostrel</title>
+<meta name="claude:search" content="Concept website for a fictional charcoal seafood restaurant called Ostrel, with a menu, contact page, working table reservation demo and a staff view of the day's bookings. Deep sea blue, white and lemon yellow with large food photos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Fish and vegetables from the charcoal grill, with vegetarian and gluten-free options you can filter.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="note"><span>Concept by Jaider Mejia. Ostrel is a fictional restaurant.</span><a href="staff.html">See the staff view</a></div>
+<header><a class="logo" href="index.html">Ostrel</a><nav aria-label="Main"><a href="menu.html" aria-current=page>Menu</a><a href="contact.html">Contact</a></nav><a class="btn" href="book.html">Reserve a table</a></header>
+<main>
+<section><div class="two"><div class="stack"><h1>Menu</h1><p class="lead">It changes with the catch. If you have an allergy, tell us when you reserve and we will plan for it.</p>
+<fieldset><legend>Show</legend><div class="opts" id="filter"><label><input type="radio" name="show" id="show-all" value="" checked><span>Everything</span></label><label><input type="radio" name="show" id="show-v" value="v"><span>Vegetarian</span></label><label><input type="radio" name="show" id="show-g" value="g"><span>Gluten free</span></label></div></fieldset></div>
+<img class="pic" src="img/octopus.webp" width="1300" height="860" alt="Grilled octopus with small potatoes"></div>
+<div class="course"><h2>To share</h2><ul><li data-t="g"><b>Garlic prawns</b><b>$18</b><p>Charcoal prawns, garlic, thyme</p><i>Gluten free</i></li><li data-t="g"><b>Grilled squid</b><b>$16</b><p>Lemon, parsley, olive oil</p><i>Gluten free</i></li><li data-t="v"><b>Smoked aubergine</b><b>$11</b><p>Yoghurt, mint, warm flatbread</p><i>Vegetarian</i></li><li data-t="vg"><b>Charred peppers</b><b>$9</b><p>Sherry vinegar, sea salt</p><i>Vegetarian, Gluten free</i></li></ul></div><div class="course"><h2>From the grill</h2><ul><li data-t="g"><b>Whole sea bream</b><b>$26</b><p>Green salad, tomato, lemon</p><i>Gluten free</i></li><li data-t="g"><b>Octopus</b><b>$22</b><p>Small potatoes, herbs, red pepper</p><i>Gluten free</i></li><li data-t="g"><b>Salmon</b><b>$24</b><p>Herb cream, broccoli</p><i>Gluten free</i></li><li data-t="vg"><b>Cauliflower steak</b><b>$17</b><p>Almond sauce, capers</p><i>Vegetarian, Gluten free</i></li></ul></div><div class="course"><h2>On the side</h2><ul><li data-t="vg"><b>Coal-baked potatoes</b><b>$7</b><p>Butter, chives</p><i>Vegetarian, Gluten free</i></li><li data-t="vg"><b>Tomato salad</b><b>$8</b><p>Red onion, basil</p><i>Vegetarian, Gluten free</i></li><li data-t="v"><b>Flatbread</b><b>$4</b><p>Baked to order</p><i>Vegetarian</i></li></ul></div><div class="course"><h2>To finish</h2><ul><li data-t="v"><b>Burnt lemon tart</b><b>$9</b><p>Cream</p><i>Vegetarian</i></li><li data-t="vg"><b>Grilled peaches</b><b>$9</b><p>Honey, thyme, yoghurt</p><i>Vegetarian, Gluten free</i></li></ul></div></section>
+<section class="sea"><div class="head" style="margin:0;align-items:center"><h2>Found something you like?</h2><a class="btn" href="book.html">Reserve a table</a></div></section></main>
+<footer><p>Ostrel is a fictional brand. Dishes, prices, hours and guests are samples. Design and concept by Jaider Mejia. Photos: Adobe Stock.</p><div><a href="menu.html">Menu</a><a href="contact.html">Contact</a><a href="book.html">Reserve a table</a></div></footer>
+<script src="store.js"></script><script>{
+document.getElementById('filter').addEventListener('change',e=>{
+for(const li of document.querySelectorAll('.course li'))li.hidden=!li.dataset.t.includes(e.target.value);
+for(const c of document.querySelectorAll('.course'))c.hidden=!c.querySelector('li:not([hidden])')});
+}</script></body></html>

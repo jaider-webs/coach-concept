@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Contact and hours | Ostrel</title>
+<meta name="claude:search" content="Concept website for a fictional charcoal seafood restaurant called Ostrel, with a menu, contact page, working table reservation demo and a staff view of the day's bookings. Deep sea blue, white and lemon yellow with large food photos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Opening hours, how to find us and how to send a message to the restaurant.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="note"><span>Concept by Jaider Mejia. Ostrel is a fictional restaurant.</span><a href="staff.html">See the staff view</a></div>
+<header><a class="logo" href="index.html">Ostrel</a><nav aria-label="Main"><a href="menu.html">Menu</a><a href="contact.html" aria-current=page>Contact</a></nav><a class="btn" href="book.html">Reserve a table</a></header>
+<main>
+<section><div class="two top"><div class="stack"><h1>Come and find us</h1><p class="lead">For a table, reserving online is the quickest way. For anything else, write to us.</p>
+<dl class="rows"><div><dt>Address</dt><dd>12 Harbour Street (sample)</dd></div><div><dt>Phone</dt><dd>555 0142 (sample)</dd></div><div><dt>Lunch</dt><dd>Tuesday to Sunday, 12:30 to 4 pm</dd></div><div><dt>Dinner</dt><dd>Tuesday to Sunday, 7 to 11:30 pm</dd></div><div><dt>Monday</dt><dd>Closed</dd></div></dl><a class="btn" href="book.html">Reserve a table</a></div>
+<form class="panel" id="msg"><h2>Send a message</h2><div><label class="f" for="topic">What is it about?</label><select id="topic"><option>A group of 7 or more</option><option>A private event</option><option>An allergy or special request</option><option>Something else</option></select></div>
+<div><label class="f" for="m-name">Name</label><input class="t" id="m-name" autocomplete="name" required></div><div><label class="f" for="m-email">Email</label><input class="t" id="m-email" type="email" autocomplete="email" required></div>
+<div><label class="f" for="m-text">Message</label><textarea id="m-text" required></textarea></div><button class="btn">Send message</button><p class="ok" id="sent" role="status"></p></form></div></section>
+<section style="padding:0"><img src="img/room.webp" width="1300" height="865" alt="Bright dining room with wooden tables and woven lamps" style="width:100%;height:clamp(240px,38vw,520px);object-fit:cover;object-position:50% 70%"></section></main>
+<footer><p>Ostrel is a fictional brand. Dishes, prices, hours and guests are samples. Design and concept by Jaider Mejia. Photos: Adobe Stock.</p><div><a href="menu.html">Menu</a><a href="contact.html">Contact</a><a href="book.html">Reserve a table</a></div></footer>
+<script src="store.js"></script><script>{
+document.getElementById('msg').addEventListener('submit',e=>{e.preventDefault();document.getElementById('sent').textContent='This is a demo, so your message was not sent. On a live site it would go to the restaurant by email.'});
+}</script></body></html>
