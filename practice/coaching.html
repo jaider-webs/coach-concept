@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>One-to-one leadership coaching | Tercet</title>
+<meta name="claude:search" content="Concept website for a fictional coaching and consulting practice called Tercet. Five linked pages with a booking demo, and a button that labels which Squarespace block would build each section. Charcoal, white and red, with large photos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="One-to-one coaching for leaders facing a new role, a hard conversation or a difficult choice. See how sessions work.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="note"><span>Concept by Jaider Mejia. Tercet is a fictional practice; details are samples.</span><button id="map" type="button" aria-pressed="false">Show Squarespace blocks</button></div>
+<header><b><a href="index.html">Tercet</a></b><nav aria-label="Main"><a href="about.html">About</a><a href="coaching.html" aria-current=page>Coaching</a><a href="consulting.html">Consulting</a></nav><a class="btn" href="book.html">Book a call</a></header>
+<main>
+<section data-b="Text + Button + Image"><div class="two"><div class="stack"><h1>Coaching for the choice you keep postponing</h1><p class="lead">A private space to think, with someone who asks good questions and keeps you to your word.</p><a class="btn" href="book.html#coaching">Book a coaching call</a></div><img class="pic" src="img/coaching.webp" width="1400" height="934" alt="Two people talking at a table by a window"></div></section>
+<section class="rose" data-b="Text in two columns"><div class="two top"><h2>How it works</h2><dl class="rows"><div><dt>Sessions</dt><dd>60 minutes, one to one, by video.</dd></div><div><dt>Rhythm</dt><dd>Every two weeks, so you have time to act in between.</dd></div><div><dt>Length</dt><dd>Six sessions, then we review whether to continue.</dd></div><div><dt>Between sessions</dt><dd>A written summary and one question to work on.</dd></div></dl></div></section>
+<section data-b="Text + Accordion block"><div class="two top"><h2>Questions people ask first</h2><div><details open><summary>Is this therapy?</summary><p>No. Coaching looks at your work and the decisions ahead of you. If therapy would help you more, I will say so.</p></details><details><summary>Is what I say private?</summary><p>Yes. If your company pays for the sessions, we agree at the start on what is shared, and you see it first.</p></details><details><summary>What if I need to move a session?</summary><p>Use the link in your confirmation email, up to 24 hours before.</p></details></div></div></section>
+<section class="red" data-b="Text + Button"><div class="cta"><div><h2>Bring one question to the first call</h2><p class="lead">That is enough to see whether coaching can help.</p></div><a class="btn w" href="book.html#coaching">Choose a time</a></div></section></main>
+<footer><p>Tercet is a fictional brand. Design and concept by Jaider Mejia. Photos: Adobe Stock, models for illustration only.</p><a href="book.html">Book a free call</a></footer>
+<script>{
+const b=document.getElementById('map'),k='tercet-map';
+const set=v=>{document.body.classList.toggle('map',v);b.setAttribute('aria-pressed',v);b.textContent=v?'Hide Squarespace blocks':'Show Squarespace blocks'};
+let v=false;try{v=localStorage.getItem(k)==='1'}catch{}
+set(v);
+b.addEventListener('click',()=>{v=!v;set(v);try{localStorage.setItem(k,v?'1':'0')}catch{}});
+}</script></body></html>

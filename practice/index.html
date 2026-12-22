@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Coaching and consulting for leaders | Tercet</title>
+<meta name="claude:search" content="Concept website for a fictional coaching and consulting practice called Tercet. Five linked pages with a booking demo, and a button that labels which Squarespace block would build each section. Charcoal, white and red, with large photos.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="One-to-one coaching for leaders and practical consulting for their teams. Start with a free 20-minute call.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="note"><span>Concept by Jaider Mejia. Tercet is a fictional practice; details are samples.</span><button id="map" type="button" aria-pressed="false">Show Squarespace blocks</button></div>
+<header><b><a href="index.html">Tercet</a></b><nav aria-label="Main"><a href="about.html">About</a><a href="coaching.html">Coaching</a><a href="consulting.html">Consulting</a></nav><a class="btn" href="book.html">Book a call</a></header>
+<main>
+<section class="hero" data-b="Section background image + Text + Button">
+<img src="img/portrait.webp" width="1800" height="1200" alt="Coach in a white sweater, looking at the camera in a dark office">
+<div><h1>Clear thinking for the decision in front of you</h1><p class="lead">Coaching for leaders, and consulting for the teams around them. Start with a free 20&#8209;minute call.</p><a class="btn" href="book.html">Book a free call</a></div></section>
+<section data-b="Text + two Image blocks with links"><h2>Where do you need help?</h2>
+<div class="cards">
+<a href="coaching.html"><img src="img/coaching.webp" width="1400" height="934" alt="Two people talking at a table by a window"><span><h3>I need to think something through</h3><p>One-to-one coaching for a new role, a hard conversation or a choice you keep postponing.</p><u>See coaching</u></span></a>
+<a href="consulting.html"><img src="img/consulting.webp" width="1400" height="933" alt="A team working around a table, seen from above"><span><h3>My team needs to move forward</h3><p>Short consulting projects that end with a plan your team agrees on and can start using.</p><u>See consulting</u></span></a>
+</div></section>
+<section class="rose" data-b="Three-column List section"><h2>What happens on the first call</h2>
+<ol class="steps"><li><h3>You explain what is stuck</h3><p>A few sentences are enough. You don't need to prepare a document.</p></li><li><h3>We find the first step</h3><p>You leave with one thing to do, even if we don't work together.</p></li><li><h3>You decide what comes next</h3><p>If coaching or consulting fits, you get a short written proposal.</p></li></ol></section>
+<section class="red" data-b="Text + Button"><div class="cta"><div><h2>Twenty minutes, no charge</h2><p class="lead">Pick a time and say what you would like to talk about.</p></div><a class="btn w" href="book.html">Choose a time</a></div></section></main>
+<footer><p>Tercet is a fictional brand. Design and concept by Jaider Mejia. Photos: Adobe Stock, models for illustration only.</p><a href="book.html">Book a free call</a></footer>
+<script>{
+const b=document.getElementById('map'),k='tercet-map';
+const set=v=>{document.body.classList.toggle('map',v);b.setAttribute('aria-pressed',v);b.textContent=v?'Hide Squarespace blocks':'Show Squarespace blocks'};
+let v=false;try{v=localStorage.getItem(k)==='1'}catch{}
+set(v);
+b.addEventListener('click',()=>{v=!v;set(v);try{localStorage.setItem(k,v?'1':'0')}catch{}});
+}</script></body></html>
